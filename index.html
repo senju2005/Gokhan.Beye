@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Boss!</title>
+  <style>
+    body {
+      background: #222;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .confetti {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+      top: 0; left: 0;
+    }
+    .main-title {
+      font-size: 4em;
+      margin-top: 60px;
+      margin-bottom: 30px;
+      font-weight: bold;
+      animation: fadeInDown 1.5s cubic-bezier(.68,-0.55,.27,1.55);
+      letter-spacing: 2px;
+      text-align: center;
+    }
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-60px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+    .message {
+      margin: 30px auto 10px;
+      font-size: 2em;
+      max-width: 700px;
+      animation: fadeIn 2s 1.2s both;
+      text-align: center;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0;}
+      to { opacity: 1;}
+    }
+    .btn {
+      background: #ff4081;
+      color: #fff;
+      border: none;
+      padding: 20px 60px;
+      font-size: 1.5em;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 40px;
+      transition: background 0.2s;
+      animation: fadeIn 2s 2.2s both;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background: #e91e63;
+    }
+    .surprise, .age-sequence {
+      display: none;
+      margin-top: 50px;
+      animation: popIn 1s;
+      text-align: center;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0;}
+      100% { transform: scale(1); opacity: 1;}
+    }
+    .cake {
+      width: 260px;
+      margin: 0 auto;
+      display: block;
+      animation: popIn 1s;
+    }
+    .from-team {
+      margin-top: 30px;
+      font-size: 1.5em;
+      color: #ffd700;
+      font-style: italic;
+      animation: fadeIn 2s 2.8s both;
+      text-align: center;
+    }
+    .age-sequence-text {
+      font-size: 2em;
+      margin: 20px 0;
+      min-height: 2.5em;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #ffeb3b;
+      text-shadow: 1px 1px 8px #000;
+      animation: popIn 1s;
+    }
+  </style>
+</head>
+<body>
+  <canvas class="confetti"></canvas>
+  <div class="main-title">Happy Birthday <span id="bossName">Gökhan Bey</span> 🎉</div>
+  <div class="message">
+    Başarılı projelerin mimarı, güçlü lider,<br>
+    ve harika bir ekip arkadaşı!<br>
+    Nice mutlu, sağlıklı yıllara!
+  </div>
+  <button class="btn" onclick="showAgeSequence()">Sürprizi Aç</button>
+  <div class="age-sequence" id="age-sequence">
+    <div class="age-sequence-text" id="age-sequence-text"></div>
+  </div>
+  <div class="surprise" id="surprise">
+    <img class="cake" src="https://avatars.mds.yandex.net/i?id=f759ac035dfb2ec36bd056d642c20c72f423fa75-5177089-images-thumbs&n=13" alt="Cake">
+    <div style="margin-top:20px; font-size:2em;">Nice mutlu yıllara!</div>
+    <div class="from-team">Ekibinden saygı ve sevgiyle 🙏</div>
+  </div>
+  <script>
+    // Konfeti efekti
+    const canvas = document.querySelector('.confetti');
+    const ctx = canvas.getContext('2d');
+    let W = window.innerWidth, H = window.innerHeight;
+    canvas.width = W; canvas.height = H;
+    let confetti = [];
+    for(let i=0;i<150;i++){
+      confetti.push({
+        x: Math.random()*W,
+        y: Math.random()*H-20,
+        r: Math.random()*6+4,
+        d: Math.random()*Math.PI*2,
+        color: `hsl(${Math.random()*360},90%,60%)`,
+        tilt: Math.random()*10-5
+      });
+    }
+    function drawConfetti(){
+      ctx.clearRect(0,0,W,H);
+      confetti.forEach(c=>{
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI*2);
+        ctx.fillStyle = c.color;
+        ctx.fill();
+      });
+      updateConfetti();
+    }
+    function updateConfetti(){
+      confetti.forEach(c=>{
+        c.y += Math.cos(c.d)+1+Math.random()*1.5;
+        c.x += Math.sin(c.d)*2;
+        if(c.y>H){
+          c.y = -10; c.x = Math.random()*W;
+        }
+      });
+    }
+    setInterval(drawConfetti, 20);
+    window.onresize = ()=>{ W=window.innerWidth; H=window.innerHeight; canvas.width=W; canvas.height=H; };
+
+    // Yaş sekansı ve sürpriz
+    function showAgeSequence(){
+      document.getElementById('age-sequence').style.display = 'block';
+      document.getElementById('surprise').style.display = 'none';
+      const messages = [
+        "Yaş Hesaplanıyor...",
+        "Erişim Reddedildi ❌",
+        "Sebep: Patronun yaşı gizlidir 😎",
+        "Deneyim Moduna Geçiliyor...",
+        "Deneyim Seviyesi: EFSANE ⭐⭐⭐⭐⭐"
+      ];
+      let i = 0;
+      const textDiv = document.getElementById('age-sequence-text');
+      function nextMessage() {
+        textDiv.textContent = messages[i];
+        i++;
+        if(i < messages.length){
+          setTimeout(nextMessage, 1300);
+        } else {
+          setTimeout(()=>{
+            document.getElementById('age-sequence').style.display = 'none';
+            document.getElementById('surprise').style.display = 'block';
+          }, 1500);
+        }
+      }
+      nextMessage();
+    }
+  </script>
+</body>
+</html>
